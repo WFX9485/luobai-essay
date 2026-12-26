@@ -34,7 +34,15 @@ const COLOR_CLASS: Record<string, string> = {
   gray: 'c-gray',
 }
 
-const PATTERN = /==([^=\n]+)==|\{([^:{}]+):([^{}\n]+)\}/g
+/**
+ * 半角、全角都认：中文输入法开着全角时，学生会打出 ＝＝｛红：文字｝ 这种，
+ * 只匹配半角的话整段会原样显示，看起来就像功能坏了。
+ */
+const PATTERN =
+  /[=＝]{2}([^=＝\n]+)[=＝]{2}|[{｛]\s*([^:：{}｛｝\n]{1,6}?)\s*[:：]\s*([^{}｛｝\n]+?)\s*[}｝]/g
+
+/** 快速判断一段文字里有没有可能需要处理，没有就整段跳过 */
+const MAYBE = /[=＝]{2}|[{｛]/
 
 /** 代码块里的 = 和 { 是正文，不能被当成语法 */
 const SKIP = new Set(['code', 'pre'])
@@ -78,7 +86,7 @@ function walk(node: Node) {
   const next: Node[] = []
   for (const child of node.children) {
     if (child.type === 'text' && child.value) {
-      next.push(...(child.value.includes('==') || child.value.includes('{') ? split(child.value) : [child]))
+      next.push(...(MAYBE.test(child.value) ? split(child.value) : [child]))
     } else {
       walk(child)
       next.push(child)

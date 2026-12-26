@@ -341,7 +341,7 @@ function NewPostPage() {
             </p>
             <p>
               也可以手写 Markdown：**加粗**、*斜体*、&gt; 引用、- 列表、## 小标题、`代码`；额外支持
-              ==高亮==、{'{红:文字}'}。
+              ==高亮==、{'{红:文字}'}，符号全角半角都行（红、蓝、黄、绿、橙、紫、灰）。
             </p>
           </div>
           <div className="flex justify-between text-xs text-muted-foreground">
