@@ -315,7 +315,7 @@ function NewPostPage() {
               rows={12}
               placeholder={
                 board === 'essay'
-                  ? '粘贴或输入作文正文…支持 Markdown，例如 **加粗**、> 引用、- 列表'
+                  ? '粘贴或输入作文正文…可以直接从 Word / WPS 粘贴'
                   : '写下素材内容，可附上适用主题和使用示例'
               }
               aria-invalid={!!errors.content}
@@ -336,12 +336,9 @@ function NewPostPage() {
             <p className="font-medium text-foreground">
               直接从 Word / WPS 复制粘贴就行
             </p>
+            <p>加粗、红字、蓝字、黄色高亮会保留，其余格式站点统一排版。</p>
             <p>
-              加粗、斜体、红字、蓝字、黄色高亮会保留；字体、字号、居中、缩进不会带过来，站点按统一样式排版。
-            </p>
-            <p>
-              也可以手写 Markdown：**加粗**、*斜体*、&gt; 引用、- 列表、## 小标题、`代码`；额外支持
-              ==高亮==、{'{红:文字}'}，符号全角半角都行（红、蓝、黄、绿、橙、紫、灰）。
+              想手写也可以用 &gt; 引用、- 列表、**加粗**，颜色写 {'{红:文字}'} 或 ==高亮==。
             </p>
           </div>
           <div className="flex justify-between text-xs text-muted-foreground">

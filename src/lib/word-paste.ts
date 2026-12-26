@@ -153,12 +153,15 @@ function wrapPiece(text: string, style: Style): string {
   if (!core) return escaped
 
   let wrapped = core
-  if (style.bold) wrapped = `**${wrapped}**`
-  if (style.italic) wrapped = `*${wrapped}*`
-  if (style.strike) wrapped = `~~${wrapped}~~`
+  // 顺序很重要：颜色和高亮必须包在最里层，加粗/斜体/删除线包在最外层。
+  // 反过来写成 =={红:**文字**}== 时，Markdown 会先把 **文字** 解析成 <strong>，
+  // 从中间把 =={红: 和 }== 劈成两段文字，站里的颜色语法就认不出来、整行原样显示。
   if (style.color === 'red') wrapped = `{红:${wrapped}}`
   if (style.color === 'blue') wrapped = `{蓝:${wrapped}}`
   if (style.highlight) wrapped = `==${wrapped}==`
+  if (style.bold) wrapped = `**${wrapped}**`
+  if (style.italic) wrapped = `*${wrapped}*`
+  if (style.strike) wrapped = `~~${wrapped}~~`
 
   return `${lead}${wrapped}${tail}`
 }

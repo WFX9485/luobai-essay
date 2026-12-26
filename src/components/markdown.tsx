@@ -61,6 +61,29 @@ function splitSpanMarkers(content: string) {
   )
 }
 
+/**
+ * 兼容旧内容：早期粘贴会写成 =={红:**文字**}==（加粗在标记里面）。
+ * Markdown 先把 **文字** 解析成 <strong>，于是 =={红: 和 }== 被劈成两段文字，
+ * 颜色语法认不出来，页面上就原样露出符号。这里把强调符号提到标记外面：
+ *   {红:**字**}  → **{红:字}**
+ *   ==**字**==   → **==字==**
+ */
+const COLOR_NAMES = '红|蓝|橙|黄|绿|紫|灰'
+const EMPHASIS = '\\*\\*|~~|\\*'
+
+function hoistEmphasisOutOfMarkers(content: string) {
+  return content
+    .replace(
+      new RegExp(`[{｛]\\s*(${COLOR_NAMES})\\s*[:：]\\s*(${EMPHASIS})([^{}\\n]+?)\\2\\s*[}｝]`, 'g'),
+      (_whole, name: string, mark: string, body: string) => `${mark}{${name}:${body}}${mark}`,
+    )
+    .replace(
+      new RegExp(`([=＝]{2})\\s*(${EMPHASIS})([^\\n]+?)\\2\\s*([=＝]{2})`, 'g'),
+      (_whole, open: string, mark: string, body: string, close: string) =>
+        `${mark}${open}${body}${close}${mark}`,
+    )
+}
+
 export function Markdown({ content, className }: { content: string; className?: string }) {
   return (
     <div className={cn('markdown-body', className)}>
@@ -69,7 +92,7 @@ export function Markdown({ content, className }: { content: string; className?: 
         rehypePlugins={[[rehypeSanitize, schema], rehypeColorize]}
         components={components}
       >
-        {splitSpanMarkers(content)}
+        {hoistEmphasisOutOfMarkers(splitSpanMarkers(content))}
       </ReactMarkdown>
     </div>
   )
