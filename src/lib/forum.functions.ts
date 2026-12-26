@@ -88,7 +88,8 @@ async function readSnapshot(currentUserId: number | null): Promise<ForumSnapshot
       : (mappedUsers.find((u) => u.id === String(currentUserId)) ?? null)
 
   return {
-    users: mappedUsers,
+    // 登录只凭用户名、没有密码，别人的用户名一律不下发，否则谁看到都能直接登进去
+    users: mappedUsers.map((u) => (me && u.id === me.id ? u : { ...u, username: '' })),
     posts: postRows.map((p) => toPost(p, commentRows, likeRows)),
     attachments: attachmentRows.map(toAttachmentMeta),
     currentUser: me,

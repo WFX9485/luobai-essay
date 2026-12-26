@@ -57,7 +57,10 @@ function ProfilePage() {
               </span>
             )}
           </h1>
-          <p className="text-sm text-muted-foreground">@{user.username}</p>
+          {/* 登录只凭用户名、没有密码，别人的用户名不能露出来，否则等于把账号送人 */}
+          {isMe && (
+            <p className="text-sm text-muted-foreground">@{user.username}</p>
+          )}
           <p className="mt-2 text-sm">
             {user.bio || "这个人很懒，还没有写简介。"}
           </p>
