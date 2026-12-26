@@ -1,32 +1,35 @@
-import { Link, createFileRoute } from '@tanstack/react-router'
-import { ArrowRight, BookOpenText, Lightbulb, PenLine } from 'lucide-react'
+import { Link, createFileRoute } from "@tanstack/react-router";
+import { ArrowRight, BookOpenText, Lightbulb, PenLine } from "lucide-react";
 
-import { PostCard } from '@/components/post-card'
-import { UserAvatar } from '@/components/user-avatar'
-import { Button } from '@/components/ui/button'
-import { BOARDS, type BoardId } from '@/data/fixtures'
-import { useForum } from '@/lib/forum-store'
+import { PostCard } from "@/components/post-card";
+import { UserAvatar } from "@/components/user-avatar";
+import { Button } from "@/components/ui/button";
+import { BOARDS, type BoardId } from "@/data/fixtures";
+import { useForum } from "@/lib/forum-store";
 
-export const Route = createFileRoute('/')({
+export const Route = createFileRoute("/")({
   component: Home,
-})
+});
 
 const boardIcons: Record<BoardId, typeof BookOpenText> = {
   essay: BookOpenText,
   material: Lightbulb,
-}
+};
 
 function Home() {
-  const { posts, users, ready } = useForum()
-  const latest = posts.slice(0, 6)
+  const { posts, users, ready } = useForum();
+  const latest = posts.slice(0, 6);
   const hot = [...posts]
     .sort((a, b) => b.likedBy.length - a.likedBy.length)
-    .slice(0, 5)
+    .slice(0, 5);
   const authorCounts = users
-    .map((u) => ({ user: u, count: posts.filter((p) => p.authorId === u.id).length }))
+    .map((u) => ({
+      user: u,
+      count: posts.filter((p) => p.authorId === u.id).length,
+    }))
     .filter((x) => x.count > 0)
     .sort((a, b) => b.count - a.count)
-    .slice(0, 4)
+    .slice(0, 4);
 
   return (
     <div className="mx-auto max-w-content px-4 py-10 sm:px-6">
@@ -49,7 +52,7 @@ function Home() {
             size="lg"
             className="bg-primary-foreground/15 text-primary-foreground hover:bg-primary-foreground/25"
           >
-            <Link to="/board/$board" params={{ board: 'material' }}>
+            <Link to="/board/$board" params={{ board: "material" }}>
               逛逛素材库 <ArrowRight />
             </Link>
           </Button>
@@ -58,8 +61,8 @@ function Home() {
 
       <section className="mt-8 grid gap-4 sm:grid-cols-2">
         {(Object.keys(BOARDS) as BoardId[]).map((id) => {
-          const Icon = boardIcons[id]
-          const count = posts.filter((p) => p.board === id).length
+          const Icon = boardIcons[id];
+          const count = posts.filter((p) => p.board === id).length;
           return (
             <Link
               key={id}
@@ -69,9 +72,9 @@ function Home() {
             >
               <span
                 className={
-                  id === 'essay'
-                    ? 'rounded-md bg-secondary p-3 text-secondary-foreground'
-                    : 'rounded-md bg-accent p-3 text-accent-foreground'
+                  id === "essay"
+                    ? "rounded-md bg-secondary p-3 text-secondary-foreground"
+                    : "rounded-md bg-accent p-3 text-accent-foreground"
                 }
               >
                 <Icon className="size-6" />
@@ -83,11 +86,13 @@ function Home() {
                 <p className="mt-1 text-sm text-muted-foreground">
                   {BOARDS[id].description}
                 </p>
-                <p className="mt-3 text-xs text-muted-foreground">{count} 篇内容</p>
+                <p className="mt-3 text-xs text-muted-foreground">
+                  {count} 篇内容
+                </p>
               </div>
               <ArrowRight className="mt-1 size-4 text-muted-foreground" />
             </Link>
-          )
+          );
         })}
       </section>
 
@@ -132,23 +137,36 @@ function Home() {
             <h2 className="mb-3 font-display font-semibold">活跃写手</h2>
             <ul className="space-y-3">
               {authorCounts.map(({ user, count }) => (
-                <li key={user.id} className="flex items-center gap-3 text-sm">
-                  <UserAvatar user={user} />
-                  <span className="flex-1">
-                    {user.name}
-                    {user.role === 'teacher' && (
-                      <span className="ml-1.5 rounded bg-secondary px-1.5 py-0.5 text-xs text-secondary-foreground">
-                        老师
-                      </span>
-                    )}
-                  </span>
-                  <span className="text-xs text-muted-foreground">{count} 篇</span>
+                <li key={user.id}>
+                  <Link
+                    to="/u/$userId"
+                    params={{ userId: user.id }}
+                    className="group flex items-center gap-3 rounded text-sm hover:text-primary motion-reduce:transition-none"
+                  >
+                    <UserAvatar user={user} />
+                    <span className="flex-1">
+                      {user.name}
+                      {user.role === "teacher" && (
+                        <span className="ml-1.5 rounded bg-secondary px-1.5 py-0.5 text-xs text-secondary-foreground">
+                          老师
+                        </span>
+                      )}
+                    </span>
+                    <span className="text-xs text-muted-foreground">
+                      {count} 篇
+                    </span>
+                  </Link>
                 </li>
               ))}
+              {ready && authorCounts.length === 0 && (
+                <li className="text-sm text-muted-foreground">
+                  还没有人上榜。
+                </li>
+              )}
             </ul>
           </div>
         </aside>
       </div>
     </div>
-  )
+  );
 }

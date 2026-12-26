@@ -18,6 +18,7 @@ import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ApiUploadRouteImport } from './routes/api/upload'
 import { Route as BoardBoardRouteImport } from './routes/board/$board'
 import { Route as PostPostIdRouteImport } from './routes/post/$postId'
+import { Route as UUserIdRouteImport } from './routes/u/$userId'
 import { Route as ApiFileIdRouteImport } from './routes/api/file/$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -65,6 +66,11 @@ const PostPostIdRoute = PostPostIdRouteImport.update({
   path: '/post/$postId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UUserIdRoute = UUserIdRouteImport.update({
+  id: '/u/$userId',
+  path: '/u/$userId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiFileIdRoute = ApiFileIdRouteImport.update({
   id: '/api/file/$id',
   path: '/api/file/$id',
@@ -81,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/api/upload': typeof ApiUploadRoute
   '/board/$board': typeof BoardBoardRoute
   '/post/$postId': typeof PostPostIdRoute
+  '/u/$userId': typeof UUserIdRoute
   '/api/file/$id': typeof ApiFileIdRoute
 }
 export interface FileRoutesByTo {
@@ -93,6 +100,7 @@ export interface FileRoutesByTo {
   '/api/upload': typeof ApiUploadRoute
   '/board/$board': typeof BoardBoardRoute
   '/post/$postId': typeof PostPostIdRoute
+  '/u/$userId': typeof UUserIdRoute
   '/api/file/$id': typeof ApiFileIdRoute
 }
 export interface FileRoutesById {
@@ -106,6 +114,7 @@ export interface FileRoutesById {
   '/api/upload': typeof ApiUploadRoute
   '/board/$board': typeof BoardBoardRoute
   '/post/$postId': typeof PostPostIdRoute
+  '/u/$userId': typeof UUserIdRoute
   '/api/file/$id': typeof ApiFileIdRoute
 }
 export interface FileRouteTypes {
@@ -120,6 +129,7 @@ export interface FileRouteTypes {
     | '/api/upload'
     | '/board/$board'
     | '/post/$postId'
+    | '/u/$userId'
     | '/api/file/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -132,6 +142,7 @@ export interface FileRouteTypes {
     | '/api/upload'
     | '/board/$board'
     | '/post/$postId'
+    | '/u/$userId'
     | '/api/file/$id'
   id:
     | '__root__'
@@ -144,6 +155,7 @@ export interface FileRouteTypes {
     | '/api/upload'
     | '/board/$board'
     | '/post/$postId'
+    | '/u/$userId'
     | '/api/file/$id'
   fileRoutesById: FileRoutesById
 }
@@ -157,6 +169,7 @@ export interface RootRouteChildren {
   ApiUploadRoute: typeof ApiUploadRoute
   BoardBoardRoute: typeof BoardBoardRoute
   PostPostIdRoute: typeof PostPostIdRoute
+  UUserIdRoute: typeof UUserIdRoute
   ApiFileIdRoute: typeof ApiFileIdRoute
 }
 
@@ -225,6 +238,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PostPostIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/u/$userId': {
+      id: '/u/$userId'
+      path: '/u/$userId'
+      fullPath: '/u/$userId'
+      preLoaderRoute: typeof UUserIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/file/$id': {
       id: '/api/file/$id'
       path: '/api/file/$id'
@@ -245,6 +265,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiUploadRoute: ApiUploadRoute,
   BoardBoardRoute: BoardBoardRoute,
   PostPostIdRoute: PostPostIdRoute,
+  UUserIdRoute: UUserIdRoute,
   ApiFileIdRoute: ApiFileIdRoute,
 }
 export const routeTree = rootRouteImport
